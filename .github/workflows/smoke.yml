@@ -119,7 +119,7 @@ jobs:
           echo "::error::Production did not serve deployment $DEPLOY_SHA"
           exit 1
 
-      - name: Check public icons and Seznam verification file
+      - name: Check public icons, Seznam verification and IndexNow key files
         run: |
           fetch() {
             local path=$1 response_type=$2 status
@@ -138,5 +138,12 @@ jobs:
           fetch "seznam-wmt-$token.txt" text/plain
           if ! printf '%s' "$token" | cmp -s - response; then
             echo "::error::Seznam verification file has incorrect contents"
+            exit 1
+          fi
+
+          indexnow_key=e2d25cb4c740d6598a6034c9bdab414a
+          fetch "$indexnow_key.txt" text/plain
+          if ! printf '%s' "$indexnow_key" | cmp -s - response; then
+            echo "::error::IndexNow key file has incorrect contents"
             exit 1
           fi
