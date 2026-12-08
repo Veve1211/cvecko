@@ -46,3 +46,4 @@ Pravidla pro práci jsou v [`CLAUDE.md`](../CLAUDE.md).
 - 2026-11-24: změny cloudového prostředí Claude Code jen po výslovném souhlasu Veve v chatu, i v režimu Auto (pravidlo v `CLAUDE.md`); v Auto se dřív povolená adresa přidala bez ptaní
 - 2026-11-25: ověřovací značka Google Search Console (`verification.google` v `src/app/layout.tsx`) musí zůstat natrvalo; hlídá ji `e2e/seo.spec.ts`
 - 2026-11-26: ověřovací značka Seznam Webmaster je v metadatech webu. Test v `e2e/seo.spec.ts` kontroluje její přítomnost přímo v HTML hlavičce úvodní stránky.
+- 2026-12-08: IndexNow (Bing, Seznam): veřejný klíč v `public/e2d25cb4c740d6598a6034c9bdab414a.txt`, odeslání `npm run indexnow` ručně po nasazení na produkci (čte živou sitemapu, pošle jen URL z `https://cvecko.cz`); smoke test produkce hlídá, že soubor s klíčem je dostupný
