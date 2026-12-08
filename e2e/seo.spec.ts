@@ -31,6 +31,14 @@ test.describe("sharing and search", () => {
     expect(head).toContain('<meta name="seznam-wmt" content="gyESrKAxgU1XwdtvMH41fDXQrggrDEsJ"');
   });
 
+  test("IndexNow key file is public plain text with the key", async ({ request }) => {
+    const key = "e2d25cb4c740d6598a6034c9bdab414a";
+    const response = await request.get(`/${key}.txt`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toMatch(/^text\/plain/);
+    expect((await response.text()).trim()).toBe(key);
+  });
+
   test("Open Graph image is a 1200×630 PNG", async ({ request }) => {
     const res = await request.get("/opengraph-image");
     expect(res.status()).toBe(200);
