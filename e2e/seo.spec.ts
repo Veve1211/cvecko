@@ -31,6 +31,13 @@ test.describe("sharing and search", () => {
     expect(head).toContain('<meta name="seznam-wmt" content="gyESrKAxgU1XwdtvMH41fDXQrggrDEsJ"');
   });
 
+  test("Seznam Webmaster verification file is public plain text with the code", async ({ request }) => {
+    const code = "sQtTfgwbp4RRpN1JDVZq6z72KHTr8DPj";
+    const response = await request.get(`/seznam-wmt-${code}.txt`);
+    expect(response.status()).toBe(200);
+    expect((await response.text()).trim()).toBe(code);
+  });
+
   test("IndexNow key file is public plain text with the key", async ({ request }) => {
     const key = "e2d25cb4c740d6598a6034c9bdab414a";
     const response = await request.get(`/${key}.txt`);
